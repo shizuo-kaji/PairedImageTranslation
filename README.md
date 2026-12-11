@@ -2,6 +2,16 @@ Image-to-image translation by CNNs trained on paired data (AUTOMAP + Pix2pix)
 =============
 Written by Shizuo KAJI
 
+> [!IMPORTANT]
+> **This Chainer code is no longer developed. Please move to [medical-image-translation](https://github.com/shizuo-kaji/medical-image-translation).**
+> It is the PyTorch successor of PairedImageTranslation (together with UnpairedImageTranslation and PairedVolumeTranslation): the same paired/unpaired methods with a desktop GUI and CLI, CPU / NVIDIA GPU / Apple silicon support, DICOM, NIfTI and NRRD input and output, folder-wise conversion and quality evaluation.
+> Your existing data layout and training options can be imported directly, for example
+> `medical-image-translation import-legacy result/<run>/args imported-study`,
+> then `medical-image-translation check imported-study/study.toml` and `medical-image-translation train imported-study/study.toml --out runs/imported`.
+> To build the study by hand from two-column pair lists instead, run `medical-image-translation manifest images imported-study/cases.csv --mode paired --train-list train.txt --val-list val.txt` and `medical-image-translation init imported-study/study.toml --manifest imported-study/cases.csv --recipe paired-image` before `check`.
+> Models trained with this repository cannot be loaded there and must be retrained.
+> See the [migration guide](https://github.com/shizuo-kaji/medical-image-translation/blob/main/docs/migration.md) ([日本語](https://github.com/shizuo-kaji/medical-image-translation/blob/main/docs/migration.ja.md)) for a flag-by-flag mapping.
+
 This is an implementation of image-to-image translation using a paired image dataset.
 It can be used for various tasks including
 - denoising, super-resolution, modality-conversion, and reconstruction
